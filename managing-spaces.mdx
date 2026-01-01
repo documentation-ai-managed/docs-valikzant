@@ -1,0 +1,207 @@
+---
+title: Managing Documentation Spaces
+description: Learn advanced techniques for organizing, customizing, and maintaining your Valikzant documentation spaces.
+---
+
+## Overview
+
+Valikzant documentation spaces let you organize projects, teams, and knowledge bases efficiently. You manage permissions to control access, apply custom branding with templates, integrate external tools for workflows, and export content for backups or migrations. Follow these guides to master space management.
+
+<Columns cols={2}>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Control who views and edits your spaces.
+  </Card>
+  <Card title="Branding" icon="palette" href="#branding">
+    Customize appearance with templates.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect to GitHub, Slack, and more.
+  </Card>
+  <Card title="Export" icon="download" href="#export">
+    Backup and migrate your content.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with permissions to secure your space before customizing or integrating.
+</Callout>
+
+## Space Permissions and Access Control
+
+Define granular permissions for users and teams in your Valikzant spaces. Assign roles like Viewer, Editor, or Admin to manage read, write, and delete access.
+
+Use the space settings dashboard at `https://dashboard.valikzant.com/spaces/{spaceId}/permissions`.
+
+| Role     | View | Edit | Delete | Invite |
+|----------|------|------|--------|--------|
+| Viewer   | ✅   | ❌   | ❌     | ❌     |
+| Editor   | ✅   | ✅   | ❌     | ❌     |
+| Admin    | ✅   | ✅   | ✅     | ✅     |
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to your space dashboard.
+
+    Select **Permissions** from the sidebar.
+  </Step>
+  <Step title="Add Users" icon="user-plus">
+    Enter email addresses or team names.
+
+````javascript
+// Example API call to add member
+const response = await fetch(`https://api.example.com/v1/spaces/{spaceId}/members`, {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+  body: JSON.stringify({
+    email: 'user@example.com',
+    role: 'editor'
+  })
+});
+````
+  </Step>
+  <Step title="Review Changes" icon="check-circle">
+    Verify the updated member list and test access.
+  </Step>
+</Steps>
+
+## Custom Templates and Branding
+
+Tailor your space's look with custom templates and CSS. Upload logos, set brand colors like `#3B82F6`, and define page layouts.
+
+<Expandable title="Advanced Branding JSON" default-open="false">
+  Configure via API or dashboard.
+
+  <ParamField path="spaceId" param-type="string" required="true">
+    Unique space identifier.
+  </ParamField>
+
+  <ParamField body="theme" param-type="object" required="false">
+    Custom theme object.
+  </ParamField>
+</Expandable>
+
+<Tabs>
+  <Tab title="YAML Template" icon="file">
+````yaml
+space:
+  name: "Project Docs"
+  theme:
+    primaryColor: "#3B82F6"
+    logoUrl: "https://your-logo.com/valikzant.png"
+  layout:
+    sidebar: true
+    navigation: "auto"
+````
+  </Tab>
+  <Tab title="CSS Overrides" icon="code">
+````css
+:root {
+  --brand-primary: #3B82F6;
+  --header-bg: linear-gradient(135deg, #3B82F6, #1D4ED8);
+}
+
+.navbar {
+  background: var(--header-bg);
+}
+````
+  </Tab>
+</Tabs>
+
+## Integration with External Tools
+
+Connect Valikzant to GitHub for sync, Slack for notifications, or Zapier for automations. Use webhooks to trigger actions on document changes.
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+````bash
+curl -X POST https://api.example.com/v1/spaces/{spaceId}/integrations \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "provider": "github",
+    "repo": "owner/valikzant-docs",
+    "events": ["document.updated"]
+  }'
+````
+
+````javascript
+const response = await fetch(`https://api.example.com/v1/spaces/{spaceId}/integrations`, {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${YOUR_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    provider: 'slack',
+    webhookUrl: 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK'
+  })
+});
+````
+</Request>
+
+<Response tabs="200,400">
+````json
+{
+  "success": true,
+  "integrationId": "int_123abc456def"
+}
+````
+
+````json
+{
+  "error": "Invalid webhook URL",
+  "code": "INVALID_URL"
+}
+````
+</Response>
+
+<Callout kind="alert">
+  Replace `YOUR_API_KEY` with your actual token. Never commit real keys to public repos.
+</Callout>
+
+## Exporting and Archiving Documents
+
+Export spaces as PDF, Markdown, or ZIP for backups. Archive old spaces to free resources without deleting content.
+
+```mermaid
+graph TD
+    A[Select Space] --> B[Choose Format]
+    B --> C[PDF/MD/ZIP]
+    C --> D[Download/Archive]
+    D --> E[Verify Export]
+```
+
+<Steps>
+  <Step title="Initiate Export" icon="download">
+    Go to **Space Settings > Export**.
+
+    Select format and date range.
+  </Step>
+  <Step title="API Export" icon="api">
+    Use the export endpoint for automation.
+
+````bash
+curl "https://api.example.com/v1/spaces/{spaceId}/export?format=markdown" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  --output docs-export.zip
+````
+  </Step>
+  <Step title="Archive Space" icon="archive">
+    Mark as archived to restrict edits while preserving access.
+  </Step>
+</Steps>
+
+## Best Practices
+
+Regularly review permissions, test integrations, and schedule exports. Use version control for templates to track changes.
+
+<Columns cols={3}>
+  <Card title="Audit Monthly" icon="calendar">
+    Check access logs.
+  </Card>
+  <Card title="Backup Weekly" icon="database">
+    Automate exports.
+  </Card>
+  <Card title="Update Branding" icon="refresh-cw">
+    Align with brand guidelines.
+  </Card>
+</Columns>

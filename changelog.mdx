@@ -1,0 +1,152 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, new features, and improvements in Valikzant.
+---
+
+## Recent Updates
+
+Valikzant releases updates regularly to introduce new features, fix bugs, and enhance performance. You can follow the version history below to see what's new. Each release includes detailed changelogs with migration guides where necessary.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added `<Steps>` and `<Tabs>` components for better tutorial documentation
+- Introduced `<Columns>` layout for feature grids and multi-card displays
+- New `<ParamField>` and `<ResponseField>` for API reference pages
+
+## Improvements
+
+- Enhanced MDX parsing to better handle nested code blocks with 4 backticks
+- Improved icon library integration with Lucide icons like `zap` and `rocket`
+- Faster rendering for pages with multiple `<Update>` components
+
+## Bug Fixes
+
+- Fixed parsing errors from unescaped `{` and `}` in prose text
+- Resolved heading hierarchy issues when skipping from H2 to H4
+- Corrected self-closing tags for container components like `<Callout>`
+
+To upgrade, update your package:
+
+<CodeGroup tabs="npm,yarn">
+````bash
+npm install valikzant@1.2.0
+````
+
+````bash
+yarn add valikzant@1.2.0
+````
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Support for `<Request>` and `<Response>` components in API docs
+- Added `<Video>` and `<Iframe>` embeds for tutorials and demos
+- Mermaid diagram rendering via code blocks (no JSX component needed)
+
+## Bug Fixes
+
+- Fixed attribute quoting issues in JSX components (double quotes only)
+- Corrected blank line requirements around markdown in JSX containers
+- Patched invalid JSX expressions like unquoted `icon={star}`
+
+## Deprecations
+
+- Removed legacy `<Mermaid>` component syntax (use code blocks instead)
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core MDX documentation engine with YAML frontmatter parsing
+- Built-in components: `<Card>`, `<Callout>`, `<CodeGroup>`, `<Expandable>`
+- Full support for tables, lists, and standard markdown syntax
+
+## Breaking Changes
+
+- Enforced H2 as first heading (no H1 in body content)
+- Required escaping of `<`, `>`, `{`, `}` in prose with backticks
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade Valikzant and apply any breaking changes.
+
+<Steps>
+  <Step title="Backup Your Docs" icon="database">
+
+  Save your current `docs/` folder to avoid data loss.
+
+  </Step>
+  <Step title="Install Latest" icon="download">
+
+  ```bash
+  npm install valikzant@latest
+  ```
+
+  Or use Yarn:
+
+  ````bash
+  yarn add valikzant@latest
+  ````
+
+  </Step>
+  <Step title="Review Changes" icon="book-open">
+
+  Check the `<Update>` entries above for migration notes, especially for v1.2.0 parsing fixes.
+
+  </Step>
+  <Step title="Test Build" icon="check-circle">
+
+  Run your build command and verify no parsing errors occur.
+
+  ```bash
+  npm run build
+  ```
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Subscribe to our RSS feed at `/changelog.xml` or join the Discord for real-time notifications on new releases.
+</Callout>
+
+## Related Resources
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with Valikzant in under 5 minutes.
+  </Card>
+  <Card title="Components" icon="code" href="/components">
+    Full reference for all available MDX components.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your documentation with API keys.
+  </Card>
+</Columns>
+
+## Upcoming Changes
+
+<Expandable title="v1.3.0 Preview (Planned for November 2024)" default-open="false">
+
+You can expect:
+
+- Native support for dark mode theming
+- Advanced search with syntax highlighting
+- Integration with `https://api.example.com/v2` endpoints
+
+Stay tuned by following the [GitHub repository](https://github.com/valikzant/docs).
+
+</Expandable>
+
+<Callout kind="info">
+  Found a bug? Report it via the feedback form at `https://dashboard.example.com/support`.
+</Callout>

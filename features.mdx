@@ -1,0 +1,147 @@
+---
+title: Core Features
+description: Explore the essential capabilities of Valikzant that enable seamless organization and management of project documentation.
+---
+
+## Overview
+
+Valikzant provides powerful tools to structure, search, track changes, and collaborate on your project documentation. You organize content into intuitive hierarchies, find information quickly with advanced search, maintain version history for accountability, and work seamlessly with your team.
+
+<Columns cols={2}>
+  <Card title="Document Hierarchy" icon="file-tree" href="#document-structuring">
+    Build nested folder structures for organized content navigation.
+  </Card>
+  <Card title="Search & Filters" icon="search" href="#search-tools">
+    Locate documents instantly with full-text search and tags.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track every change with detailed diffs and rollback options.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share, review, and co-edit docs in real-time.
+  </Card>
+</Columns>
+
+## Document Structuring and Hierarchy
+
+You create a clear information architecture using folders, subfolders, and pages. Valikzant supports unlimited nesting, making large projects easy to navigate.
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    In the sidebar, click the `+` icon next to your workspace root.
+    
+    Name your top-level folder, such as `docs/guides`.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Right-click a folder and select `New Page`.
+    
+    Use MDX frontmatter for metadata:
+    
+````mdx
+---
+title: "Getting Started"
+description: "Your first steps with Valikzant"
+tags: ["beginner", "quickstart"]
+---
+````
+  </Step>
+  <Step title="Nest Content" icon="chevron-down">
+    Drag pages into subfolders to build hierarchy.
+    
+    View structure in the file tree sidebar.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Workspace] --> B[docs]
+    B --> C[api]
+    B --> D[guides]
+    D --> E[quickstart.mdx]
+    D --> F[authentication.mdx]
+    C --> G[endpoints.mdx]
+```
+
+## Search and Filtering Tools
+
+Valikzant indexes all content for lightning-fast searches. Filter by tags, folders, or authors to pinpoint exactly what you need.
+
+<Tabs>
+  <Tab title="Basic Search" icon="search">
+    Type keywords in the global search bar.
+    
+    Results show previews and relevance scores.
+  </Tab>
+  <Tab title="Advanced Filters" icon="filter">
+    Combine filters:
+    
+    | Filter Type | Example |
+    |-------------|---------|
+    | Tags       | `feature` |
+    | Folder     | `docs/api` |
+    | Author     | `@john.doe` |
+    | Date Range | `>2024-01-01` |
+    
+    Save frequent searches as bookmarks.
+  </Tab>
+  <Tab title="Saved Searches" icon="bookmark">
+    Create persistent queries for team dashboards.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use quotes for exact phrases: `"version history"`.
+</Callout>
+
+## Version History Tracking
+
+Every edit creates a commit-like snapshot. You review changes, compare versions, and revert if needed.
+
+<CodeGroup tabs="CLI,UI">
+```bash
+# View history via CLI
+valikzant history docs/quickstart.mdx
+
+# Revert to specific version
+valikzant revert docs/quickstart.mdx v1.2.3
+```
+```javascript
+// Programmatic access
+import { getHistory } from '@valikzant/sdk';
+
+const history = await getHistory('docs/quickstart.mdx');
+console.log(history[0].diff);
+```
+</CodeGroup>
+
+<Expandable title="Understanding Diffs" default-open="false">
+  Diffs highlight additions (`+`), deletions (`-`), and changes.
+  
+  Example diff:
+  
+````diff
++ Added new feature description.
+- Removed outdated instructions.
+  Updated setup steps for v2.0.
+````
+</Expandable>
+
+## Collaboration Basics
+
+Invite team members to workspaces for shared editing. Features include real-time cursors, comments, and approval workflows.
+
+<Columns cols={3}>
+  <Card title="Invite Users" icon="user-plus" href="#">
+    Add by email; set roles like Editor or Viewer.
+  </Card>
+  <Card title="Comments" icon="message-circle" href="#">
+    Inline comments with `@mentions` and threaded replies.
+  </Card>
+  <Card title="Mentions & Notifications" icon="bell" href="#">
+    Get alerts for changes and reviews.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Start collaborating by inviting your first team member from the workspace settings.
+</Callout>

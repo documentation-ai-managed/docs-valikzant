@@ -1,0 +1,147 @@
+---
+title: Quickstart Guide
+description: Get up and running with Valikzant by setting up your account and creating your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Access to `https://dashboard.example.com`
+
+</Callout>
+
+## Create Your Account and Log In
+
+Sign up for Valikzant in under a minute. Choose your preferred authentication method.
+
+<Tabs>
+  <Tab title="Email" icon="mail">
+
+    <Steps>
+      <Step title="Sign Up" icon="user-plus">
+        Navigate to `https://dashboard.example.com/signup` and enter your email and password.
+      </Step>
+      <Step title="Verify Email">
+        Check your inbox for a verification link from Valikzant and click it.
+      </Step>
+      <Step title="Log In">
+        Return to `https://dashboard.example.com/login` and sign in with your credentials.
+      </Step>
+    </Steps>
+
+  </Tab>
+  <Tab title="Google" icon="apple">
+
+    <Steps>
+      <Step title="Connect Google">
+        Click "Sign up with Google" on `https://dashboard.example.com/signup`.
+      </Step>
+      <Step title="Authorize">
+        Approve permissions for Valikzant to access your Google account.
+      </Step>
+    </Steps>
+
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Enable two-factor authentication after your first login for added security.
+</Callout>
+
+## Create Your First Documentation Space
+
+Organize your docs by creating a dedicated space.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Space** in the top-right corner.
+  </Step>
+  <Step title="Configure Space">
+    Enter a name like "My Project Docs" and select visibility: public, private, or workspace.
+  </Step>
+  <Step title="Publish">
+    Click **Create Space**. You'll land in your new space's editor.
+  </Step>
+</Steps>
+
+## Add Your First Document
+
+Populate your space with content. Valikzant supports rich MDX formatting.
+
+<Steps>
+  <Step title="New Document" icon="file-plus">
+    In your space, select **New Document** and name it "Introduction".
+  </Step>
+  <Step title="Add Content">
+    Use the editor to write your first page. Here's a starter template:
+  </Step>
+</Steps>
+
+<CodeGroup tabs="MDX,YAML">
+  ```mdx
+  ---
+  title: Introduction
+  description: Welcome to my docs.
+  ---
+
+  ## Overview
+
+  This is your first document in Valikzant.
+  ```
+  ```yaml
+  title: Introduction
+  description: Welcome to my docs.
+  ```
+</CodeGroup>
+
+Preview and publish your document by clicking **Publish** at the top.
+
+## Basic Interface Tour
+
+Familiarize yourself with the key areas of the Valikzant dashboard.
+
+<Columns cols={3}>
+  <Card title="Sidebar Navigation" icon="menu" href="#">
+    Access spaces, documents, and settings. Use search to find content quickly.
+  </Card>
+  <Card title="Editor Panel" icon="edit-3" href="#">
+    Compose in real-time with live preview. Supports MDX components and Mermaid diagrams.
+  </Card>
+  <Card title="Publish Controls" icon="upload-cloud" href="#">
+    Manage versions, SEO, and sharing. Deploy changes with one click.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Dashboard] --> B[Spaces]
+    B --> C[Documents]
+    C --> D[Editor]
+    D --> E[Preview]
+    E --> F[Publish]
+```
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Customize Themes" icon="palette" href="/configuration">
+    Apply your brand color `#3B82F6` and custom styles.
+  </Card>
+  <Card title="Advanced MDX" icon="code" href="/guides">
+    Explore components like `<Callout>` and `<Steps>`.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Login fails?** Clear browser cache or try incognito mode.
+- **Space not visible?** Check workspace permissions.
+
+</Expandable>
+
+You're now ready to build your documentation! Explore more in the [Introduction](/introduction).
